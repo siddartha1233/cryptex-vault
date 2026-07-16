@@ -1,0 +1,90 @@
+[
+  {
+    "id": "INC-2026-54321",
+    "name": "John Smith",
+    "email": "john@company.com",
+    "incidentType": "Phishing",
+    "severity": "High",
+    "system": "Email Server",
+    "description": "Suspicious email detected",
+    "status": "Open",
+    "reportedAt": "2026-06-23T12:34:56.000Z"
+  },
+  {
+    "id": "INC-2026-50999",
+    "name": "sai",
+    "email": "tesla@client.com",
+    "incidentType": "Unauthorized Access",
+    "severity": "Medium",
+    "system": "database",
+    "description": "hell",
+    "status": "Open",
+    "reportedAt": "2026-06-23T06:12:30.566Z"
+  },
+  {
+    "id": "INC-2026-52972",
+    "name": "Siddartha",
+    "email": "microsoft@client.com",
+    "incidentType": "DDoS Attack",
+    "severity": "Medium",
+    "system": "dw",
+    "description": "afsfbd",
+    "status": "Open",
+    "reportedAt": "2026-06-23T07:52:08.549Z"
+  },
+  {
+    "id": "INC-2026-92680",
+    "name": "2345",
+    "email": "microsoft@client.com",
+    "incidentType": "Unauthorized Access",
+    "severity": "Low",
+    "system": "cv nb",
+    "description": "fghjj",
+    "status": "Open",
+    "reportedAt": "2026-06-27T18:07:22.637Z"
+  },
+  {
+    "id": "INC-2026-46541",
+    "name": "Siddartha",
+    "email": "microsoft@client.com",
+    "incidentType": "Ransomware",
+    "severity": "Low",
+    "system": "DASCV",
+    "description": "asdf",
+    "status": "Open",
+    "reportedAt": "2026-06-29T20:22:38.202Z"
+  },
+  {
+    "id": "INC-2026-10976",
+    "name": "Siddartha",
+    "email": "siddarthadamma72@gmail.com",
+    "incidentType": "Ransomware",
+    "severity": "High",
+    "system": "nm,",
+    "description": "hjkl;'",
+    "status": "Open",
+    "reportedAt": "2026-06-29T20:57:40.884Z"
+  },
+  {
+    "id": "INC-2026-45390",
+    "name": "Siddartha",
+    "email": "microsoft@client.com",
+    "incidentType": "Malware",
+    "severity": "Medium",
+    "system": "pc",
+    "description": "not accs",
+    "status": "Open",
+    "reportedAt": "2026-06-30T07:25:55.287Z"
+  },
+  {
+    "id": "INC-2026-81367",
+    "name": "Siddartha",
+    "email": "microsoft@client.com",
+    "incidentType": "Ransomware",
+    "severity": "Low",
+    "system": "pc",
+    "description": "not",
+    "status": "Open",
+    "reportedAt": "2026-06-30T08:45:31.244Z"
+  }
+]

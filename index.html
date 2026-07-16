@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptex Vault</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            CRYPTEX <span>VAULT</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Services.html">Services</a></li>
+            <li><a href="password-checker.html">Password Checker</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <button class="report-btn">
+            <a href="login.html">LOGIN</a>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        
+        <div class="hero-left">
+            
+            <p class="subtitle">
+                NEXT GENERATION CYBER DEFENSE
+            </p>
+
+            <h1>
+                WE DON'T JUST <br>
+                DETECT THREATS. <br>
+                <span>WE ELIMINATE THEM_</span>
+            </h1>
+
+            <p class="description">
+                AI-powered cybersecurity solutions to protect your data,
+                systems and digital future from evolving cyber threats.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn">
+                    <a href="Services.html">Explore Services</a>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="hacker-globe">
+                --<img src="assets/images/hacker_globe.png" alt="">
+            </div>
+        </div> 
+
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <h2>10K+</h2>
+            <p>Systems Protected</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>5K+</h2>
+            <p>Threats Blocked</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>120+</h2>
+            <p>Countries Secured</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>99.9%</h2>
+            <p>Uptime</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>24/7</h2>
+            <p>Monitoring</p>
+        </div>
+
+    </section>
+
+
+    <!-- Threat Map & Login -->
+   <section class="threat-section">
+        <div class="threat-map">
+            <img src="assets/images/cyber_threat.png" alt="Global Threat Map">
+        </div>
+        
+        <div class="login-portal">
+            <h2>SECURE ACCESS PORTAL</h2>
+
+            <div class="input">
+                <input type="email" id="email" placeholder="Email">
+
+                <input type="password" id="password" placeholder="Password">
+            </div>
+
+            <div class="remember-me-container">
+                <input type="checkbox" id="show-password">
+                <label for="show-password">Show Password</label>
+            </div>
+
+            <button class="primary-btn" id="loginBtn">
+                Access System
+            </button>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 Cryptex Vault. All rights reserved.</p>
+
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+        </div>
+
+    </footer>
+
+
+
+    <script>
+    const passwordInput = document.getElementById("password");
+    const showPasswordCheckbox = document.getElementById("show-password");
+
+    showPasswordCheckbox.addEventListener("change", () => {
+        passwordInput.type = showPasswordCheckbox.checked ? "text" : "password";
+    });
+
+
+    document.getElementById("loginBtn").addEventListener("click", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = passwordInput.value;
+
+        
+        if (!email || !password) {
+            alert("Please enter your email and password.");
+            return;
+        }
+
+        try {
+            const response = await fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email,
+                    password
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+
+                localStorage.setItem("username", data.username);
+                localStorage.setItem("company", data.company);
+
+                
+                window.location.href = "dashboard.html";
+
+            } else {
+                alert(data.message || "Invalid email or password.");
+            }
+
+        } catch (error) {
+            console.error("Login Error:", error);
+            alert("Unable to connect to server.");
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            document.getElementById("loginBtn").click();
+        }
+    });
+    </script>
+</body>
+</html>
